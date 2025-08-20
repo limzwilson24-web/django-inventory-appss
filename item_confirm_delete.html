@@ -1,0 +1,27 @@
+<!-- inventoryapp/templates/inventoryapp/item_confirm_delete.html -->
+
+{% extends 'inventoryapp/base.html' %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="card border-danger shadow-sm">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Confirm Deletion</h4>
+    </div>
+    <div class="card-body">
+        <p class="fs-5">Are you sure you want to permanently delete the item: <strong>"{{ item.name }}"</strong>?</p>
+        <p class="text-muted">This action cannot be undone.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash3-fill"></i> Confirm Delete
+            </button>
+            <a href="{% url 'item_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle-fill"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

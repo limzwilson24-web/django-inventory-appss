@@ -1,0 +1,40 @@
+<!-- inventoryapp/templates/inventoryapp/item_form.html -->
+
+{% extends 'inventoryapp/base.html' %}
+
+{% block title %}{{ type }} Item{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-light">
+        <h4 class="mb-0">{{ type }} Item</h4>
+    </div>
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="{{ form.name.id_for_label }}" class="form-label">Name</label>
+                <input type="text" name="{{ form.name.name }}" id="{{ form.name.id_for_label }}" class="form-control" value="{{ form.name.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="{{ form.quantity.id_for_label }}" class="form-label">Quantity</label>
+                <input type="number" name="{{ form.quantity.name }}" id="{{ form.quantity.id_for_label }}" class="form-control" value="{{ form.quantity.value|default_if_none:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="{{ form.price.id_for_label }}" class="form-label">Price</label>
+                <input type="text" name="{{ form.price.name }}" id="{{ form.price.id_for_label }}" class="form-control" value="{{ form.price.value|default_if_none:'' }}">
+            </div>
+            
+            <hr>
+            
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle-fill"></i> Save
+            </button>
+            <a href="{% url 'item_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle-fill"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
